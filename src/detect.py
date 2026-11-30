@@ -5,6 +5,10 @@ KEYS = ["hour", "sourceIPAddress", "identityName"]
 
 def prepare(df):
     df = df.copy()
+    for col in ["additionalEventData", "responseElements", "requestParameters",
+            "userAgent", "awsRegion", "errorCode"]:
+        if col not in df.columns:
+            df[col] = None
     ident = df["userIdentity"]
     df["identityType"] = ident.apply(lambda x: x.get("type") if isinstance(x, dict) else None)
     df["identityName"] = ident.apply(
