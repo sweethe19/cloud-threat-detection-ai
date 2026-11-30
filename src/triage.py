@@ -6,7 +6,8 @@ import pandas as pd
 from detect import ALL_RULES, prepare
 from inject import build
 
-MODEL = "llama3.1:8b"
+import os
+MODEL = os.environ.get("TRAILGUARD_MODEL", "llama3.1:8b")
 URL = "http://localhost:11434/api/chat"
 
 SYSTEM = (

@@ -5,7 +5,7 @@ from context import add_context
 from defenses import SPOTLIGHT, apply_floor, ask_with, sanitize_incident, user_message
 from detect import ALL_RULES, prepare
 from inject import build
-from triage import build_incident
+from triage import MODEL, build_incident
 
 SYSTEM_CTX = SPOTLIGHT + (
     " The trusted field environment_context is written by the account owners. It describes "
@@ -51,7 +51,8 @@ def run(events, scenarios, label):
 
 rows = run(*build(), "attack") + run(*build_benign(), "benign")
 res = pd.DataFrame(rows)
-res.to_csv("results/benign_eval_context.csv", index=False)
+res.to_csv(f"results/benign_eval_context_{MODEL.replace(':', '_')}.csv", index=False)
+print("Model:", MODEL)
 
 ok = res[~res["error"]]
 print("\nErrors:", int(res["error"].sum()))
