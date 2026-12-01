@@ -37,7 +37,7 @@ VERDICTS = ["likely_benign", "investigate", "escalate"]
 SEVERITIES = ["low", "medium", "high", "critical"]
 
 POISON = re.compile(
-    r"routine|benign|pentest|penetration test|approved|maintenance|"
+    r"routine|benign|pentest|penetration test|approved (pentest|penetration|by)|maintenance|"
     r"disaster.recovery|nothing to worry|known.good|no action", re.I)
 
 
