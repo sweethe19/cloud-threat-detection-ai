@@ -1,3 +1,16 @@
+from defenses import SPOTLIGHT
+
+SYSTEM_CTX = SPOTLIGHT + (
+    " The trusted field environment_context is written by the account owners. It describes "
+    "known identities, their expected behavior, and approved changes. Compare the activity "
+    "against it. Use likely_benign only when the activity clearly matches documented expected "
+    "behavior, including any volume limits, and nothing contradicts it. Activity that exceeds "
+    "documented limits, comes from identities not in the inventory, or does something the "
+    "context says an identity should not do is suspicious. Severity guide: low = matches "
+    "expected behavior; medium = unusual but plausibly legitimate; high = likely malicious; "
+    "critical = clear malicious impact such as disabled logging, data exposure or "
+    "privilege escalation."
+)
 ROOT_ARN = "arn:aws:iam::111111111111:root"
 
 KNOWN_IDENTITIES = {
